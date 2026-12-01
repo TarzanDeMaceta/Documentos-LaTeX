@@ -1,0 +1,297 @@
+\documentclass{article}
+\usepackage{hyperref}
+\usepackage{Style}
+
+\nocite{*} % Comentar si quiero citar
+%\addbibresource{bibliografia.bib} % Quitar el comentado si quiero usar bibliografia
+
+\begin{document}
+
+\begin{minipage}{2.5cm}
+    \includegraphics[width=2cm]{imagen_puc.jpg}
+\end{minipage}
+\begin{minipage}{12cm}
+    {\sc Pontificia Universidad Católica de Chile\\
+    Facultad de Matemáticas\\
+    Departamento de Matemática\\
+    Profesor: Eduardo Friedman -- Estudiante: Benjamín Mateluna}
+\end{minipage}
+\vspace{2ex}
+
+{\centerline{\bf Álgebra 2 - MPG3201}
+\centerline{\bf Solución I1}}
+\centerline{\bf 01 de octubre de 2026}
+
+\vspace{1cm}
+\noindent\textbf{Problema 1.} Demuestre que $\Q$ no es isomorfo a ningún $\Z-$módulo libre.
+
+\vspace{5mm}
+\noindent\textbf{Problema 2.} Sea $A$ un anillo conmutativo con unidad. Dado $f:X_{1}\to X_{2}$ un
+morfismo de $A-$-módulos e $Y$ un $A-$módulo. Definimos un nuevo morfismo de $A-$módulos
+$\hat{f}:Hom_{A}(Y,X_{1})\to Hom_{A}(Y,X_{2})$ mediante
+\begin{equation*}
+    (\hat{f}(h))(y):=f(h(y)) \htext{para} h\in Hom_{A}(Y,X_{1})\text{, } y\in Y
+\end{equation*}
+Suponga que $0\xrightarrow{} X_{1}\xrightarrow[]{f} X_{2}\xrightarrow[]{g} X_{3}$ es una sucesión
+exacta de $A-$módulos. Demuestre que
+
+\vspace{2mm}
+\centerline{
+    \xymatrixcolsep{7mm}\xymatrix{
+        0 \ar[r] & Hom_{A}(Y,X_{1}) \ar[r]^{\hat{f}} 
+        & Hom_{A}(Y,X_{2}) \ar[r]^{\hat{g}} & Hom_{A}(Y,X_{3})
+    }
+}
+\vspace{2mm}
+\noindent es una sucesión exacta de $A-$módulos.
+
+\vspace{5mm}
+\noindent\textbf{Problema 3.} Sean $n,m\in\N$ con $n,m\geq2$. Calcule la cardinalidad de
+\begin{equation*}
+    (\Z/n\Z)\otimes_{\Z}(\Z/m\Z)
+\end{equation*}
+en términos de la factorización de $n$ y $m$ como producto de potencias de primos.
+
+\vspace{5mm}
+\noindent\textbf{Problema 4.} Le recuerdo, es decir, no necesita demostrar, que si $B$ y $C$ son
+anillos que contienen como subanillo a un anillo conmutativo con unidad $A$, entonces 
+$B\otimes_{A}C$ es un anillo con la multiplicación
+\begin{equation*}
+    (b\otimes c)\cdot(b'\otimes c')=bb'\otimes cc' \htext{para} b,b'\in B \text{ y } c,c'\in C
+\end{equation*}
+\begin{enumerate}
+    \item[(a)] Demuestre que $\Q(\sqrt[2]{3})\otimes_{\Q}\Q(\sqrt[3]{3})$ es un cuerpo isomorfo a
+    $\Q(\sqrt[6]{3})$.
+
+    \item[(b)] Demuestre que $\Q(\sqrt[2]{3})\otimes_{\Q}\Q(\sqrt[4]{3})$ NO es un cuerpo.
+\end{enumerate}
+
+\newpage
+
+\section*{Problema 1.}
+
+\vspace{2mm}
+\textit{Solución:}
+
+\vspace{2mm}
+\begin{dfn}
+    Sea $G$ un grupo abeliano, decimos que $G$ es residualmente finito si para todo 
+    $x\in G\setminus\{0\}$ existe un grupo finito $F$ y un morfismo de grupos 
+    $\varphi:G\to F$ tal que $\varphi(x)\neq0$.
+\end{dfn}
+
+\vspace{2mm}
+\begin{lema}
+    $\Q$ no es residualmente finito.
+\end{lema}
+
+\begin{proof}
+    Sea $F$ un grupo finito, dado un morfismo de grupos $\varphi:\Q\to F$ notamos lo siguiente
+    \begin{equation*}
+        \varphi(x)=\varphi\left(n\cdot\frac{x}{n}\right)=n\cdot\varphi\left(\frac{x}{n}\right)=0
+        \htext{para todo} x\in\Q \text{, donde } n=\abs{F}
+    \end{equation*}
+    Como todo morfismo de $\Q$ a un grupo finito $F$ es trivial, $\Q$ no puede ser residualmente 
+    finito.
+\end{proof}
+
+\noindent\textbf{Observación:} Todo morfismo de grupos abelianos se corresponde con un morfismo de 
+$\Z-$módulos libres. Además, no es díficil ver que $\Z$ es residualmente finito.
+
+\vspace{2mm}
+\begin{lema}
+    Sea $M$ un $\Z-$módulo libre, entonces $M\cong\bigoplus_{s\in S}\Z$ para algún conjunto $S$.
+\end{lema}
+
+\begin{proof}
+    Como $M$ es $\Z-$módulo libre, existe $S\subseteq M$ tal que $M$ es libre sobre $S$. Definimos
+    \begin{equation*}
+        e_{i}=(a_{s})_{s\in S} \htext{ donde} a_{i}=1 \text{ y } a_{s}=0 \text{ para } s\neq i
+    \end{equation*}
+    Notemos que $\bigoplus_{s\in S}\Z$ es libre sobre $\{e_{i}\}_{i\in S}$. Tenemos una función 
+    biyectiva $f:S\to\{e_{i}\}_{i\in S}$. Luego, usando la propiedad universal de módulos libres
+    respecto a $f$ y $f^{-1}$, y viendo que los diagramas conmutan, concluimos que
+    \begin{equation*}
+        M\cong\bigoplus_{s\in S}\Z
+    \end{equation*}
+    Lo que finaliza la demostración.
+\end{proof}
+
+\vspace{2mm}
+Por el lema 1 y el lema 2 basta probar que todo $\Z-$módulo de la forma $\bigoplus_{s\in S}\Z$
+es un grupo residualmente finito, con $S$ un conjunto de índices. En efecto, sea 
+$(a_{s})_{s\in S}$ no nulo, entonces existe $a_{i}\neq0$. Consideremos
+\begin{equation*}
+    \pi_{i}:\bigoplus_{s\in S}\Z\to\Z
+\end{equation*}
+la proyección en la $i-$ésima coordenada. Como $\Z$ es residualmente finito existe un grupo finito
+$F$ y un morfismo de grupos $\varphi:\Z\to F$ tal que $\varphi(a_{i})\neq0$. El morfismo 
+$\varphi\circ\pi_{i}$ cumple lo buscado. Lo que concluye el problema.
+
+\vspace{5mm}
+
+\section*{Problema 2.}
+
+\vspace{2mm}
+\textit{Solución:} Veamos que $\hat{f}$ es inyecto. Sea $h\in Hom_{A}(Y,X_{1})$ tal que 
+$\hat{f}(h)=f\circ h\equiv0$, entonces $f(h(y))=0$ para todo $y\in Y$, como $f$ es inyectivo, se
+tiene que $h(y)=0$ para todo $y\in Y$. Por otro lado, notemos que
+\begin{equation*}
+    \hat{g}\circ\hat{f}=\widehat{g\circ f}=\hat{0}=0
+\end{equation*}
+por lo tanto $\im{\hat{f}}\subseteq\kr{\hat{g}}$. Sea $h\in\kr{\hat{g}}$. Dado $y\in Y$ tenemos
+que $g(h(y))=0$, entonces $h(y)\in\kr{g}$, por exactitud, existe un único $x\in X_{1}$ tal que
+$f(x)=h(y)$. Definimos $\varphi:Y\to X_{1}$ como
+\begin{equation*}
+    \varphi(y)=x \htext{donde} f(x)=h(y)
+\end{equation*}
+por la observación anterior $\varphi$ esta bien definida, más aún, $f\circ\varphi=h$. Veamos que
+$\varphi$ es un morfismo de $A-$módulos. Sean $y_{1},y_{2}\in Y$ y $a\in A$, consideramos 
+$x_{i}=\varphi(y_{i})$ y notamos que
+\begin{equation*}
+    f(ax_{1}+x_{2})=af(x_{1})+f(x_{2})=ah(y_{1})+h(y_{2})=h(ay_{1}+y_{2})
+\end{equation*}
+entonces 
+\begin{equation*}
+    \varphi(ay_{1}+y_{2})=ax_{1}+x_{2}=a\varphi(y_{1})+\varphi(y_{2})
+\end{equation*}
+Por lo tanto, $\kr{\hat{g}}\subseteq\im{\hat{f}}$. Lo que concluye la demostración.
+
+\vspace{5mm}
+
+\section*{Problema 3.}
+
+\vspace{2mm}
+\textit{Solución:}
+
+\vspace{2mm}
+\begin{lema}
+    Sean $n,m\in\N$ tales que $n,m\geq2$, entonces
+    \begin{equation*}
+        (\Z/n\Z)\otimes_{\Z}(\Z/m\Z)\cong\Z/d\Z
+    \end{equation*}
+    donde $d=mcd(n,m)$.
+\end{lema}
+
+\begin{proof}
+    Recordemos, que dado un $A-$módulo $M$ se tiene que
+    \begin{equation*}
+        A/I\otimes_{A}M\cong M/IM
+    \end{equation*}
+    donde $IM=\gen{am:a\in I,m\in M}$. Luego,
+    \begin{equation*}
+        (\Z/n\Z)\otimes_{\Z}(\Z/m\Z)\cong\frac{\Z/m\Z}{(n\Z)\Z/m\Z}
+        =\frac{\Z/m\Z}{(n\Z+m\Z)/m\Z}\cong\frac{\Z}{n\Z+m\Z}=\Z/d\Z
+    \end{equation*}
+    Lo que prueba lo buscado.
+\end{proof}
+
+\vspace{2mm}
+Por el lema tenemos que
+\begin{equation*}
+    (\Z/n\Z)\otimes_{\Z}(\Z/m\Z)\cong\Z/d\Z
+\end{equation*}
+Por lo tanto, $\abs{(\Z/n\Z)\otimes_{\Z}(\Z/m\Z)}=d=p_{1}^{\alpha_{1}}\dots p_{r}^{\alpha_{r}}$ 
+donde los $p_{i}$ son los primos en común entre $n$ y $m$, y cada $\alpha_{i}$ es el mínimo de sus 
+respectivos exponentes en las factorizaciones en potencias de primos de ambos números.
+
+\vspace{5mm}
+
+\section*{Problema 4.}
+\begin{enumerate}
+    \item[(a)] \textit{Solución:} Sea $\alpha=\sqrt[6]{3}$, definimos
+    \begin{align*}
+        F:\Q(\alpha^{3})\times\Q(\alpha^{2}) &\to \Q(\alpha) \\
+        (a,b) &\mapsto ab
+    \end{align*}
+    Como $\Q(\alpha^{3}),\Q(\alpha^{2})\subseteq\Q(\alpha)$ se sigue que $F$ esta bien definida, 
+    además, claramente es bilineal. Luego, por la propiedad universal del tensor, existe un único 
+    morfismo de $\Q-$módulos
+    \begin{equation*}
+        f:\Q(\alpha^{3})\otimes_{\Q}\Q(\alpha^{2})\to\Q(\alpha)
+    \end{equation*}
+    tal que $f(a\otimes b)=ab$. Notemos que
+    \begin{equation*}
+        f(a\otimes b\cdot a'\otimes b')=f(aa'\otimes bb')=aa'bb'=ab\cdot a'b'
+        =f(a\otimes b)\cdot f(a'\otimes b')
+    \end{equation*}
+    Como el tensor esta generado por elementos de la forma $a\otimes b$, concluimos que $f$ es un
+    morfismo de anillos. Por otro lado, sabemos que la base de 
+    $\Q(\alpha^{3})\otimes_{\Q}\Q(\alpha^{2})$ como $\Q-$espacio vectorial es
+    \begin{equation*}
+        \{
+            1\otimes1,1\otimes\alpha^{2},1\otimes\alpha^{4},
+            \alpha^{3}\otimes1,\alpha^{3}\otimes\alpha^{2},\alpha^{3}\otimes\alpha^{4}
+            \}
+    \end{equation*}
+    Cuya imagen bajo $f$ es $\{1,3\alpha,\alpha^{2},\alpha^{3},\alpha^{4},\alpha^{5}\}$, que es
+    una base de $\Q(\alpha)$ como $\Q-$espacio vectorial. Por lo tanto, $f$ es un isomorfismo de
+    espacios vectoriales, en particular, es invertible. Concluimos que $f$ es isomorfismo de 
+    anillos.
+
+    \item[(b)] \textit{Solución:} Sea $\alpha=\sqrt[4]{3}$. Por el mismo argumento de antes 
+    tenemos un morfismo de $\Q-$módulos
+    \begin{equation*}
+        f:\Q(\alpha^{2})\otimes_{\Q}\Q(\alpha)\to\Q(\alpha)
+    \end{equation*}
+    tal que $f(a\otimes b)=ab$. Además, es no trivial, ya que $f(1\otimes 1)=1$. Por otro lado,
+    vemos que
+    \begin{equation*}
+        dim_{\Q} \hspace{1mm} \Q(\alpha^{2})\otimes_{\Q}\Q(\alpha)=8
+        \hhtext{y}
+        dim_{\Q} \hspace{1mm} \Q(\alpha)=4
+    \end{equation*}
+    Luego, por rango nulidad, la función $f$ no puede ser inyectiva. Así, el anillo 
+    $\Q(\alpha^{2})\otimes_{\Q}\Q(\alpha)$ posee un ideal no trivial y propio, es decir, no puede
+    ser un cuerpo.
+\end{enumerate}
+
+\newpage
+A continuación presentamos una solución alternativa al problema $3$ que no involucra el uso del 
+lema.
+
+\vspace{2mm}
+\textit{Solución:} Sea $d=mcd(n,m)$. Definimos
+\begin{align*}
+    F:(\Z/n\Z)\times(\Z/m\Z) &\to \Z/d\Z \\
+    ([a]_{n},[b]_{m}) &\mapsto [ab]_{d}
+\end{align*}
+Veamos que esta bien definida. Sean $[a]_{n}=[a']_{n}$ y $[b]_{m}=[b']_{m}$, vemos lo siguiente
+\begin{equation*}
+    ab-a'b'=ab-a'b'+ab'-ab'=a(b-b')+b'(a-a')
+\end{equation*}
+como $a-a',b-b'\in d\Z$ se sigue que $F$ esta bien definida, además, es claro que $F$ es bilineal.
+Luego, por la propiedad universal del producto tensorial, existe un único morfismo de $\Z-$módulos
+\begin{equation*}
+    f:(\Z/n\Z)\otimes_{\Z}(\Z/m\Z)\to\Z/d\Z
+\end{equation*}
+tal que $f([a]\otimes[b])=[ab]$. Afirmamos que $f$ es sobreyectivo, en efecto, sea $[c]\in \Z/d\Z$ 
+y notemos que
+\begin{equation*}
+    f(c\cdot([1]\otimes[1]))=c\cdot f([1]\otimes[1])=c\cdot[1]=[c]
+\end{equation*}
+Entonces, $d\leq\abs{(\Z/n\Z)\otimes_{\Z}(\Z/m\Z)}$. Por otro lado, por el lema de Bezout, existen 
+$x,y\in\Z$ tales que
+\begin{equation*}
+    nx+my=d \hhtext{equivalentemente} nx\equiv d \text{ mod $m$}
+\end{equation*}
+De este modo, tenemos lo siguiente
+\begin{equation*}
+    d([a]_{n}\otimes[b]_{m})=ab([1]_{n}\otimes[d]_{m})=ab([1]_{n}\otimes[nx]_{m})=0
+\end{equation*}
+Por lo tanto, $\abs{(\Z/n\Z)\otimes_{\Z}(\Z/m\Z)}$ divide a $d$, en particular,
+$\abs{(\Z/n\Z)\otimes_{\Z}(\Z/m\Z)}\leq d$. Lo que prueba que 
+$\abs{(\Z/n\Z)\otimes_{\Z}(\Z/m\Z)}=d$.
+
+\vspace{2mm}
+Concluimos que $\abs{(\Z/n\Z)\otimes_{\Z}(\Z/m\Z)}=d=p_{1}^{\alpha_{1}}\dots p_{r}^{\alpha_{r}}$ 
+donde los $p_{i}$ son los primos en común entre $n$ y $m$, y cada $\alpha_{i}$ es el mínimo de sus 
+respectivos exponentes en las factorizaciones en potencias de primos de ambos números.
+
+\vspace{2mm}
+\noindent\textbf{Observación:} El morfismo $f$ es una función sobreyectiva entre conjuntos finitos
+de la misma cardinalidad, por ende, es inyectiva. Lo que prueba que es isomorfismo.
+
+%\printbibliography % Quitar el comentado si quiero usar bibliografia
+
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass{article}
+\usepackage{hyperref}
+\usepackage{Style}
+
+\nocite{*} % Comentar si quiero citar
+%\addbibresource{bibliografia.bib} % Quitar el comentado si quiero usar bibliografia
+
+\def \T {\mathbb{T}}
+
+\begin{document}
+
+\begin{minipage}{2.5cm}
+    \includegraphics[width=2cm]{imagen_puc.jpg}
+\end{minipage}
+\begin{minipage}{12cm}
+    {\sc Pontificia Universidad Católica de Chile\\
+    Facultad de Matemáticas\\
+    Departamento de Matemática\\
+    Profesor: Jan Kiwi -- Estudiante: Benjamín Mateluna}
+\end{minipage}
+\vspace{2ex}
+
+{\centerline{\bf Geometría y Dínamica Compleja - MPG3441}
+\centerline{\bf Solución Ayudantía}}
+\centerline{\bf 06 de octubre de 2026}
+
+\vspace{5mm}
+\begin{teo}
+    Sea $f:\T\to\R$ una función continua. Entonces existe una única función $u:\overline{\D}\to\R$
+    continua, armónica en $\D$ y tal que $u=f$ en $\T$. Además, para $0\leq r<1$ y $\theta\in\R$,
+    \begin{equation*}
+        u(re^{i\theta})=\frac{1}{2\pi}\int_{-\pi}^{\pi}P_{r}(\theta-t)f(e^{it})dt,
+        \htext{donde} P_{r}(\theta)=\frac{1-r^{2}}{1-2rcos(\theta)+r^{2}}
+    \end{equation*}
+\end{teo}
+
+\vspace{2mm}
+\begin{dfn}
+    Una función $u:U\subseteq\R^{2}\to\R$ se dice armónica si
+    \begin{equation*}
+        \Delta u=\pdv{^{2}u}{x^{2}}+\pdv{^{2}u}{y^{2}}=0
+    \end{equation*}
+\end{dfn}
+
+
+\noindent\textbf{Problema 1.}
+\begin{enumerate}
+    \item[a)] Dado $N\in\N$, notamos que
+    \begin{equation*}
+        \abs{\sum_{n\geq N}r^{\abs{n}}e^{in\theta}}\leq\sum_{\abs{n}\geq N}r^{\abs{n}}
+        =2\sum_{n\geq N}r^{\abs{n}}
+    \end{equation*}
+    como la cota es uniforme respecto a $\theta$, y la última expresión corresponde a la cola de 
+    una serie convergente, concluimos que la serie $\sum_{n\in\Z}r^{\abs{n}}e^{in\theta}$ converge
+    uniformemente.
+
+    \item[b)] En primer lugar, notemos lo siguiente
+    \begin{equation*}
+        \sum_{n\in\Z}r^{\abs{n}}e^{in\theta}=1+\sum_{n\in\N}r^{n}(e^{in\theta}+e^{-in\theta})
+        =1+\sum_{n\in\N}2r^{n}cos(n\theta)
+    \end{equation*}
+    Por otro lado, como $z\in\D$, vemos que
+    \begin{align*}
+        \frac{1+z}{1-z} &= (1+z)(1+z+z^{2}+z^{3}+\dots)=1+2z+2z^{2}+2z^{3}+\dots \\
+        &= 1+z+z^{\abs{-1}}+z^{2}+z^{\abs{-2}}+\dots=\sum_{n\in\Z}z^{\abs{n}}
+        =\sum_{n\in\Z}r^{\abs{n}}e^{i\abs{n}\theta}
+    \end{align*}
+    tomando parte real se tiene que
+    \begin{equation*}
+        Re\left(\frac{1+z}{1-z}\right)=Re\left(\sum_{n\in\Z}r^{\abs{n}}e^{i\abs{n}\theta}\right)
+        =\sum_{n\in\Z}Re\left(r^{\abs{n}}e^{i\abs{n}\theta}\right)
+        =\sum_{n\in\Z}r^{\abs{n}}Re(e^{i\abs{n}\theta})
+        =1+2\sum_{n\in\N}r^{n}cos(n\theta)
+    \end{equation*}
+    Por último, tenemos lo siguiente
+    \begin{equation*}
+        Re\left(\frac{1+z}{1-z}\right)
+        =\frac{1}{2}\left(\frac{1+z}{1-z}+\frac{1+\overline{z}}{1-\overline{z}}\right)
+        =\frac{1-\abs{z}^{2}}{1-2Re(z)+\abs{z}^{2}}
+        =\frac{1-r^{2}}{1-2rcos(\theta)+r^{2}}=P_{r}(\theta)
+    \end{equation*}
+
+    \item[c)] Por la parte anterior, resulta que
+    \begin{equation*}
+        P_{r}(\theta-t)=Re\left(\frac{1+re^{i(\theta-t)}}{1-re^{i(\theta-t)}}\right)
+        =Re\left(\frac{e^{it}+re^{i\theta}}{e^{it}-re^{i\theta}}\right)
+        =Re\left(\frac{e^{it}+z}{e^{it}-z}\right)
+    \end{equation*}
+    y además
+    \begin{equation*}
+        Re\left(\frac{1+re^{i(\theta-t)}}{1-re^{i(\theta-t)}}\right)
+        =\frac{1-\abs{re^{i(\theta-t)}}^{2}}{\abs{1-re^{i(\theta-t)}}^{2}}
+        =\frac{1-\abs{z}^{2}}{\abs{e^{it}-z}^{2}}
+    \end{equation*}
+\end{enumerate}
+
+\vspace{5mm}
+\noindent\textbf{Problema 2.}
+\begin{enumerate}
+    \item[a)] Como $cos(\theta)$ es $2\pi-$periódica y par, la función $P_{r}(\theta)$ es 
+    $2\pi-$periódica y par. Para ver que $P_{r}(\theta)$ es positiva basta probar que
+    \begin{equation*}
+        1-2rcos(\theta)+r^{2}>0 \htext{para todo} \theta\in\R
+    \end{equation*}
+    ya que $r=\abs{z}<1$. En efecto, veamos que
+    \begin{equation*}
+        1-2rcos(\theta)+r^{2}\geq1-2r+r^{2}=(1-r)^{2}>0
+    \end{equation*}
+    Usando lo anterior y que $cos(\theta)$ es decreciente en $[0,\pi]$, concluimos que 
+    $P_{r}(\theta)$ es decreciente.
+    
+    \item[b)] Tenemos lo siguiente
+    \begin{equation*}
+        \frac{1}{2\pi}\int_{-\pi}^{\pi}P_{r}(\theta) \hspace{1mm} d\theta
+        =\frac{1}{2\pi}\int_{-\pi}^{\pi}\sum_{n\in\Z}r^{\abs{n}}e^{in\theta} \hspace{1mm} d\theta
+        =\frac{1}{2\pi}\sum_{n\in\Z}r^{\abs{n}}\int_{-\pi}^{\pi}e^{in\theta} \hspace{1mm} d\theta
+    \end{equation*}
+    Para $n\in\Z$ no nulo se tiene que
+    \begin{equation*}
+        \int_{-\pi}^{\pi}e^{in\theta}\hspace{1mm} d\theta
+        =\int_{-\pi}^{\pi}cos(n\theta)\hspace{1mm} d\theta
+        +i\int_{-\pi}^{\pi}sen(n\theta)\hspace{1mm} d\theta=0
+    \end{equation*}
+    y por lo tanto
+    \begin{equation*}
+        \frac{1}{2\pi}\int_{-\pi}^{\pi}P_{r}(\theta) \hspace{1mm} d\theta
+        =\frac{1}{2\pi}\cdot r^{0}\cdot 2\pi=1
+    \end{equation*}
+    
+    \item[c)] Como $P_{r}(\theta)$ es decreciente en $[0,\pi]$, para $\theta\in[0,\pi]$ se tiene 
+    lo siguiente
+    \begin{equation*}
+        \frac{1-r}{1+r}=\frac{1-r^{2}}{(1+r)^{2}}=P_{r}(\pi)\leq P_{r}(\theta)\leq P_{r}(0)
+        =\frac{1-r^{2}}{(1-r)^{2}}=\frac{1+r}{1-r}
+    \end{equation*}
+    para $\theta\in[-\pi,0]$ se concluye el mismo resultado por la paridad de $P_{r}(\theta)$. Por
+    último, para $\theta\not\in[-\pi,\pi]$ usamos que $P_{r}(\theta)$ es $2\pi-$periódica.
+    
+    \item[d)] Dado $0<\delta<\pi$, como $P_{r}(\theta)$ es par y decreciente en $[0,\pi]$, vemos
+    lo siguiente
+    \begin{equation*}
+        \sup_{\delta\leq\abs{\theta}\leq\pi} P_{r}(\theta)
+        =\sup_{\delta\leq\theta\leq\pi} P_{r}(\theta)=P_{r}(\delta)
+    \end{equation*}
+    Por otro lado, como $\delta>0$, por continuidad, tenemos que
+    \begin{equation*}
+        \lim\limits_{r\to1^{-}}\sup_{\delta\leq\abs{\theta}\leq\pi} P_{r}(\theta)
+        =\lim\limits_{r\to1^{-}} P_{r}(\delta)
+        =\lim\limits_{r\to1^{-}} \frac{1-r^{2}}{1-2rcos(\delta)+r^{2}}
+        =\frac{1-1^{2}}{1-2cos(\delta)+1^{2}}=0
+    \end{equation*}
+\end{enumerate}
+
+%\printbibliography % Quitar el comentado si quiero usar bibliografia
+
+\end{document}
